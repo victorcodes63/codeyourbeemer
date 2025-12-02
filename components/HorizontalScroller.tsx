@@ -45,31 +45,79 @@ export default function HorizontalScroller() {
   useEffect(() => {
     if (!sectionRef.current || !scrollRef.current) return;
 
-    const ctx = gsap.context(() => {
-      const scrollWidth = scrollRef.current?.scrollWidth || 0;
-      const containerWidth = sectionRef.current?.offsetWidth || 0;
-      const distance = scrollWidth - containerWidth;
+    let ctx: gsap.Context | null = null;
 
-      gsap.to(scrollRef.current, {
-        x: -distance,
-        ease: "none",
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: "top top",
-          end: `+=${distance}`,
-          pin: true,
-          scrub: 1,
-        },
-      });
-    }, sectionRef);
+    const setupScroll = () => {
+      // Check if mobile (screen width < 768px)
+      const isMobile = window.innerWidth < 768;
+      
+      // Clean up previous GSAP instance
+      if (ctx) {
+        ctx.revert();
+        ctx = null;
+      }
+      
+      // On mobile, disable GSAP ScrollTrigger and use native horizontal scroll
+      if (isMobile) {
+        scrollRef.current!.style.overflowX = "auto";
+        scrollRef.current!.style.overflowY = "hidden";
+        (scrollRef.current!.style as any).webkitOverflowScrolling = "touch";
+        scrollRef.current!.style.scrollSnapType = "x mandatory";
+        scrollRef.current!.style.scrollBehavior = "smooth";
+        
+        // Add scroll snap to cards
+        const cards = scrollRef.current!.querySelectorAll("div > div");
+        cards.forEach((card) => {
+          (card as HTMLElement).style.scrollSnapAlign = "start";
+        });
+        
+        return;
+      }
 
-    return () => ctx.revert();
+      // Desktop: Use GSAP ScrollTrigger
+      ctx = gsap.context(() => {
+        const scrollWidth = scrollRef.current?.scrollWidth || 0;
+        const containerWidth = sectionRef.current?.offsetWidth || 0;
+        const distance = scrollWidth - containerWidth;
+
+        if (distance > 0) {
+          gsap.to(scrollRef.current, {
+            x: -distance,
+            ease: "none",
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: "top top",
+              end: `+=${distance}`,
+              pin: true,
+              scrub: 1,
+            },
+          });
+        }
+      }, sectionRef);
+    };
+
+    // Initial setup
+    setupScroll();
+
+    // Handle window resize
+    const handleResize = () => {
+      setupScroll();
+    };
+
+    window.addEventListener("resize", handleResize);
+
+    return () => {
+      window.removeEventListener("resize", handleResize);
+      if (ctx) {
+        ctx.revert();
+      }
+    };
   }, []);
 
   return (
     <section 
       ref={sectionRef}
-      className="py-40 bg-gradient-to-b from-carbon-black via-carbon-black to-graphite-grey/30 relative overflow-hidden"
+      className="py-20 sm:py-32 md:py-40 bg-gradient-to-b from-carbon-black via-carbon-black to-graphite-grey/30 relative overflow-hidden"
     >
       {/* Subtle background effect */}
       <div className="absolute inset-0 opacity-[0.02]">
@@ -82,7 +130,7 @@ export default function HorizontalScroller() {
       </div>
       
       {/* Title Section - Stays Fixed */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-20 relative z-10">
+      <div className="container mx-auto px-4 sm:px-6 lg:px-8 mb-12 sm:mb-16 md:mb-20 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -113,10 +161,10 @@ export default function HorizontalScroller() {
       </div>
 
       {/* Horizontal Scrolling Cards */}
-      <div className="overflow-hidden">
+      <div className="overflow-x-auto md:overflow-visible -mx-4 sm:-mx-6 lg:-mx-8">
         <div
           ref={scrollRef}
-          className="flex space-x-8 px-4 sm:px-6 lg:px-8"
+          className="flex space-x-6 sm:space-x-8 px-4 sm:px-6 lg:px-8 md:overflow-visible"
           style={{ width: "max-content" }}
         >
           {cars.map((car, index) => (
@@ -126,26 +174,26 @@ export default function HorizontalScroller() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: index * 0.1, ease: [0.4, 0, 0.2, 1] }}
-              className="flex-shrink-0 w-[85vw] md:w-[55vw] lg:w-[35vw]"
+              className="flex-shrink-0 w-[85vw] sm:w-[80vw] md:w-[55vw] lg:w-[35vw]"
             >
               <motion.div 
                 className="glass-strong rounded-2xl border border-metallic-silver/20 hover:border-metallic-silver/50 overflow-hidden group shadow-2xl hover:shadow-[0_0_50px_rgba(0,174,239,0.3)] transition-all duration-500"
                 whileHover={{ scale: 1.02 }}
               >
-                <div className="relative h-[450px] overflow-hidden bg-stealth-grey">
+                <div className="relative h-[350px] sm:h-[400px] md:h-[450px] overflow-hidden bg-stealth-grey">
                   <Image
                     src={car.image}
                     alt={car.name}
                     fill
                     className="object-cover object-center group-hover:scale-105 transition-transform duration-700 ease-out"
-                    sizes="(max-width: 768px) 90vw, (max-width: 1200px) 60vw, 40vw"
+                    sizes="(max-width: 768px) 85vw, (max-width: 1200px) 55vw, 35vw"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-carbon-black/90 via-carbon-black/40 to-transparent" />
-                  <div className="absolute bottom-0 left-0 right-0 p-10">
-                    <h3 className="text-4xl font-black text-pearl-white mb-3 drop-shadow-2xl">
+                  <div className="absolute bottom-0 left-0 right-0 p-6 sm:p-8 md:p-10">
+                    <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-pearl-white mb-2 sm:mb-3 drop-shadow-2xl">
                       {car.name}
                     </h3>
-                    <p className="text-metallic-silver text-lg font-medium">{car.description}</p>
+                    <p className="text-metallic-silver text-base sm:text-lg font-medium">{car.description}</p>
                   </div>
                 </div>
               </motion.div>

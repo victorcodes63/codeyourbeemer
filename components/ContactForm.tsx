@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { motion } from "framer-motion";
-import { MessageCircle, Phone, MapPin, Send, Clock, Instagram } from "lucide-react";
+import { Phone, MapPin, Send, Clock, Instagram } from "lucide-react";
 import FAQ from "./FAQ";
 
 export default function ContactForm() {
@@ -41,10 +41,10 @@ export default function ContactForm() {
         transition={{ duration: 0.6 }}
           className="space-y-6"
         >
-          <div className="glass-strong p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-m-blue to-m-light-blue flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,174,239,0.4)] transition-all duration-300">
-                <MapPin className="w-8 h-8 text-white" />
+          <div className="glass-strong p-6 sm:p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
+            <div className="flex items-start gap-4 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-m-blue to-m-light-blue flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,174,239,0.4)] transition-all duration-300">
+                <MapPin className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-pearl-white mb-2">Location</h3>
@@ -58,10 +58,10 @@ export default function ContactForm() {
             </div>
           </div>
 
-          <div className="glass-strong p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-m-light-blue to-cool-cyan flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,174,239,0.4)] transition-all duration-300">
-                <Phone className="w-8 h-8 text-white" />
+          <div className="glass-strong p-6 sm:p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
+            <div className="flex items-start gap-4 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-m-light-blue to-cool-cyan flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,174,239,0.4)] transition-all duration-300">
+                <Phone className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-pearl-white mb-2">Phone</h3>
@@ -75,10 +75,10 @@ export default function ContactForm() {
               </div>
             </div>
 
-          <div className="glass-strong p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-m-red to-turbo-red flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(237,28,36,0.4)] transition-all duration-300">
-                <Instagram className="w-8 h-8 text-white" />
+          <div className="glass-strong p-6 sm:p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
+            <div className="flex items-start gap-4 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-m-red to-turbo-red flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(237,28,36,0.4)] transition-all duration-300">
+                <Instagram className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-pearl-white mb-2">Instagram</h3>
@@ -94,10 +94,10 @@ export default function ContactForm() {
               </div>
             </div>
 
-          <div className="glass-strong p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
-            <div className="flex items-start gap-6">
-              <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-m-blue to-electric-blue flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,174,239,0.4)] transition-all duration-300">
-                <Clock className="w-8 h-8 text-white" />
+          <div className="glass-strong p-6 sm:p-8 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group">
+            <div className="flex items-start gap-4 sm:gap-6">
+              <div className="w-12 h-12 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-br from-m-blue to-electric-blue flex items-center justify-center flex-shrink-0 shadow-lg group-hover:shadow-[0_0_30px_rgba(0,174,239,0.4)] transition-all duration-300">
+                <Clock className="w-6 h-6 sm:w-8 sm:h-8 text-white" />
               </div>
               <div className="flex-1">
                 <h3 className="text-xl font-bold text-pearl-white mb-2">Opening Hours</h3>
@@ -115,23 +115,6 @@ export default function ContactForm() {
               </div>
             </div>
           </div>
-
-          {/* WhatsApp CTA */}
-          <motion.a
-            href="https://wa.me/254113366384"
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
-            className="block glass-strong p-6 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl group"
-          >
-            <div className="flex items-center justify-center space-x-3">
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-green-600 flex items-center justify-center shadow-lg group-hover:shadow-[0_0_30px_rgba(34,197,94,0.4)] transition-all duration-300">
-                <MessageCircle className="w-6 h-6 text-white" />
-              </div>
-              <span className="text-pearl-white font-medium text-lg">Chat on WhatsApp</span>
-            </div>
-          </motion.a>
         </motion.div>
 
         {/* Google Maps */}
@@ -142,7 +125,7 @@ export default function ContactForm() {
           transition={{ duration: 0.6 }}
           className="relative"
         >
-          <div className="glass-strong rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl overflow-hidden h-full min-h-[500px]">
+          <div className="glass-strong rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl hover:shadow-2xl overflow-hidden h-full min-h-[300px] sm:min-h-[400px] md:min-h-[500px]">
             <div className="relative w-full h-full">
               <iframe
                 src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3988.7340145087715!2d36.8754707!3d-1.3358165!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x182f1327c3b1f7b9%3A0xcc34a3ae56e5c9cc!2sCode%20Your%20Beemer%20(KENYA)!5e0!3m2!1sen!2ske!4v1764659103319!5m2!1sen!2ske"
@@ -166,8 +149,8 @@ export default function ContactForm() {
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
       >
-        <div className="glass-strong p-10 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl">
-          <h3 className="text-3xl font-bold mb-2 text-pearl-white">Book a Consultation</h3>
+        <div className="glass-strong p-6 sm:p-8 md:p-10 rounded-2xl border border-metallic-silver/10 hover:border-metallic-silver/30 transition-all duration-500 shadow-xl">
+          <h3 className="text-2xl sm:text-3xl font-bold mb-2 text-pearl-white">Book a Consultation</h3>
           <p className="text-metallic-silver mb-8">Fill out the form below and we&apos;ll get back to you as soon as possible.</p>
           
           <form onSubmit={handleSubmit} className="space-y-6">

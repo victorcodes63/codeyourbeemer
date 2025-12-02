@@ -427,7 +427,7 @@ export default function Navbar() {
                 damping: 30, 
                 stiffness: 300,
               }}
-              className="fixed top-0 right-0 h-full w-full max-w-sm z-50 lg:hidden glass-strong border-l border-metallic-silver/20 overflow-y-auto rounded-l-3xl"
+              className="fixed top-0 right-0 h-full w-full z-50 lg:hidden glass-strong border-l border-metallic-silver/20 overflow-y-auto"
               onClick={(e) => e.stopPropagation()}
             >
               {/* Mobile Menu Header */}

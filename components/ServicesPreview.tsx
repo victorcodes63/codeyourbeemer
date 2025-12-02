@@ -93,7 +93,7 @@ export default function ServicesPreview() {
   return (
     <section 
       ref={containerRef}
-      className="py-40 bg-gradient-to-b from-carbon-black via-carbon-black to-graphite-grey/30 relative"
+      className="py-20 sm:py-32 md:py-40 bg-gradient-to-b from-carbon-black via-carbon-black to-graphite-grey/30 relative"
     >
       {/* Subtle background effect */}
       <div className="absolute inset-0 opacity-[0.02]">
@@ -113,7 +113,7 @@ export default function ServicesPreview() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="text-center mb-20"
+          className="text-center mb-12 sm:mb-16 md:mb-20"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}

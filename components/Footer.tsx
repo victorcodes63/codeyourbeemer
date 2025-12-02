@@ -246,12 +246,27 @@ export default function Footer() {
               >
                 Terms of Service
               </Link>
-              <span className="text-metallic-silver/40">•</span>
-              <span className="text-metallic-silver/60">
-                Made with precision in Nairobi
-              </span>
             </motion.div>
           </div>
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.4 }}
+            className="mt-6 pt-6 border-t border-metallic-silver/10 text-center"
+          >
+            <p className="text-xs text-metallic-silver/50">
+              Website by{" "}
+              <a
+                href="https://raventechgroup.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-metallic-silver/70 hover:text-m-blue transition-colors duration-300 font-medium"
+              >
+                Raven Tech Group
+              </a>
+            </p>
+          </motion.div>
         </div>
       </div>
     </footer>
